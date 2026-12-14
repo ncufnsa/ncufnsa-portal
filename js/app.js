@@ -345,6 +345,12 @@ async function renderCurrentRoute() {
 
   if (path === '/home') return renderHomePage(container);
   if (path === '/signup') return renderSignupPage(container);
+  if (path === '/myaccount') return renderMyAccountPage(container);
+  if (path === '/contact') return renderContactPage(container);
+  if (path === '/events') return renderEventsListPage(container);
+  if (path === '/regrecord') return renderRegRecordPage(container);
+  if (path.startsWith('/enter-EVT-')) return renderEnterEventPage(container, path.replace('/enter-', ''));
+  if (/^\/EVT-\d+$/.test(path)) return renderEventDetailPage(container, path.slice(1));
 
   container.innerHTML = `
     <div class="card">
