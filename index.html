@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCUFNSA 中央財金系學會整合系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/old-money.css" />
+</head>
+<body>
+  <!-- 統一載入遮罩（霧面背景 + Loading 動畫） -->
+  <div id="loadingOverlay" class="loading-overlay" aria-live="polite">
+    <div class="spinner"></div>
+    <div id="loadingText">系統處理中，請稍候...</div>
+  </div>
+
+  <!-- 統一功能／提示彈窗 -->
+  <div id="commonModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="commonModalTitle" class="modal-title">系統提示</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCommonModal()">✕</button>
+      </div>
+      <div id="commonModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 可覆蓋所有網頁的登入彈窗 -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">帳號登入 — NCUFNSA</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeLoginModal()">✕</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginStudentId">學號</label>
+          <input id="loginStudentId" type="text" class="form-control" required placeholder="請輸入學號" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">密碼</label>
+          <input id="loginPassword" type="password" class="form-control" required placeholder="請輸入密碼" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:16px;">
+          <button type="submit" class="btn btn-primary">登入系統</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeLoginModal(); navigateTo('/signup');">前往註冊</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openForgotPasswordModal()">忘記密碼</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 側邊選單 -->
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-code">NCUFNSA</div>
+          <div class="brand-name">中央財金系學會</div>
+        </div>
+        <nav id="sidebarNav" class="nav-scroll"></nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div id="sidebarAccountCard" class="account-card"></div>
+        <div class="sidebar-foot-actions">
+          <button type="button" class="btn btn-outline btn-sm" style="flex:1; color:#fff; border-color:rgba(255,255,255,0.35);" onclick="navigateTo('/myaccount')">我的帳號</button>
+          <button type="button" class="btn btn-outline btn-sm" style="flex:1; color:#fff; border-color:rgba(255,255,255,0.35);" onclick="navigateTo('/contact')">遇到問題</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主畫面 -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button type="button" class="hamburger-btn" onclick="toggleSidebar()" aria-label="切換選單">☰</button>
+          <span id="topbarTitle" style="font-weight:700; color:var(--navy);">系統首頁</span>
+        </div>
+        <div id="topbarAuthArea" style="display:flex; align-items:center; gap:10px; font-size:13px;"></div>
+      </header>
+
+      <main id="mainContent" class="content-area"></main>
+
+      <footer id="siteFooter" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
