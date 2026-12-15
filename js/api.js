@@ -46,11 +46,11 @@ async function resolveClientIp() {
 async function callApi(action, payload = {}, loadingText = '資料處理中...') {
   setLoading(true, loadingText);
   try {
-    const res = await fetch(APP_CONFIG.GAS_WEB_APP_URL, {
+    const res = await fetch('/api/gas', {
       method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'application/json;charset=utf-8' },
       body: JSON.stringify({
+        gasUrl: APP_CONFIG.GAS_WEB_APP_URL,
         action,
         token: SessionState.token || '',
         payload: Object.assign({}, payload, { ip: SessionState.clientIp || '' })
